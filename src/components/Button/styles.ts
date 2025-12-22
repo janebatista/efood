@@ -12,6 +12,8 @@ export const ButtonContainer = styled.button`
   display: block;
   width: 100%;
   text-align: center;
+  border: none;
+  cursor: pointer;
 `
 
 export const ButtonLink = styled(Link)`
@@ -23,4 +25,6 @@ export const ButtonLink = styled(Link)`
   display: block;
   width: 100%;
   text-align: center;
+  border: none;
+  cursor: pointer;
 `
