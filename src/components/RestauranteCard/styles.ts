@@ -14,8 +14,9 @@ export const Card = styled.div`
 
   > img {
     width: 100%;
-    height: auto;
+    height: 217px;
     display: block;
+    object-fit: cover;
   }
 `
 
