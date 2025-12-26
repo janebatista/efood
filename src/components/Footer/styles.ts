@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { cores } from '../../styles'
+import { breakpoints, cores } from '../../styles'
 
 export const Container = styled.footer`
   background-color: ${cores.secundaria};
@@ -22,6 +22,11 @@ export const Texto = styled.p`
   margin-top: 80px;
   margin-bottom: 40px;
   text-align: center;
+
+  @media (max-width: ${breakpoints.mobile}) {
+    width: 300px;
+    margin-top: 40px;
+  }
 `
 export const Links = styled.ul`
   display: flex;

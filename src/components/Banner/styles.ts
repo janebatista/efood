@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { breakpoints } from '../../styles'
 
 export const Iconografia = styled.div`
   width: 100%;
@@ -21,4 +22,9 @@ export const Titulo = styled.h1`
   width: 540px;
   margin-top: 120px;
   text-align: center;
+
+  @media (max-width: ${breakpoints.mobile}) {
+    width: 400px;
+    margin-top: 64px;
+  }
 `

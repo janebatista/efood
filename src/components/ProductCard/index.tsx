@@ -4,16 +4,22 @@ import Button from '../Button'
 import close from '../../assets/images/close.png'
 
 import * as S from './styles'
+import { MenuItem } from '../../types'
+import { useDispatch } from 'react-redux'
+import { add, open } from '../../store/reducers/cart'
 
 type Props = {
-  foto: string
-  price: number
-  name: string
-  details: string
-  feeds: string
+  item: MenuItem
 }
 
-const Product = ({ foto, price, name, details, feeds }: Props) => {
+export const formataPreco = (preco: number) => {
+  return new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+  }).format(preco)
+}
+
+const Product = ({ item }: Props) => {
   const [modalAberto, setModalAberto] = useState(false)
 
   const getDescricao = (descricao: string) => {
@@ -23,19 +29,19 @@ const Product = ({ foto, price, name, details, feeds }: Props) => {
     return descricao
   }
 
-  const formataPreco = (preco: number) => {
-    return new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL'
-    }).format(preco)
+  const dispatch = useDispatch()
+
+  const addToCart = () => {
+    dispatch(add(item))
+    dispatch(open())
   }
 
   return (
     <>
       <S.Card>
-        <img src={foto} alt={name} />
-        <S.Titulo>{name}</S.Titulo>
-        <S.Descricao>{getDescricao(details)}</S.Descricao>
+        <img src={item.foto} alt={item.nome} />
+        <S.Titulo>{item.nome}</S.Titulo>
+        <S.Descricao>{getDescricao(item.descricao)}</S.Descricao>
         <Button
           type="button"
           title="Mais detalhes"
@@ -50,13 +56,17 @@ const Product = ({ foto, price, name, details, feeds }: Props) => {
             <img src={close} onClick={() => setModalAberto(false)} />
           </header>
           <S.Detalhes>
-            <img src={foto} alt={name} />
+            <img src={item.foto} alt={item.nome} />
             <div>
-              <h4>{name}</h4>
-              <p>{details}</p>
-              <p>Serve: {feeds}</p>
-              <Button type="link" title="Adicionar ao carrinho">
-                {`Adicionar ao carrinho - ${formataPreco(price)}`}
+              <h4>{item.nome}</h4>
+              <p>{item.descricao}</p>
+              <p>Serve: {item.porcao}</p>
+              <Button
+                type="button"
+                title="Adicionar ao carrinho"
+                onClick={addToCart}
+              >
+                {`Adicionar ao carrinho - ${formataPreco(item.preco)}`}
               </Button>
             </div>
           </S.Detalhes>

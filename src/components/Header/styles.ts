@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { cores } from '../../styles'
+import { breakpoints, cores } from '../../styles'
 
 export const Iconografia = styled.div`
   width: 100%;
@@ -11,6 +11,11 @@ export const Iconografia = styled.div`
     align-items: center;
     font-size: 18px;
     justify-content: space-between;
+
+    @media (max-width: ${breakpoints.mobile}) {
+      flex-direction: column;
+      padding: 16px 0;
+    }
   }
 
   a {

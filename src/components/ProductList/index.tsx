@@ -1,6 +1,6 @@
 import { Container, List } from './styles'
 import Product from '../ProductCard'
-import { Restaurant, MenuItem } from '../../pages/Home'
+import { Restaurant, MenuItem } from '../../types'
 
 type Props = {
   restaurante: Restaurant
@@ -11,14 +11,7 @@ const ProductsList = ({ restaurante }: Props) => (
     <div className="container">
       <List>
         {restaurante.cardapio.map((item: MenuItem) => (
-          <Product
-            key={item.id}
-            foto={item.foto}
-            price={item.preco}
-            name={item.nome}
-            details={item.descricao}
-            feeds={item.porcao}
-          />
+          <Product key={item.id} item={item} />
         ))}
       </List>
     </div>

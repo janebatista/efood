@@ -1,31 +1,24 @@
 import { useParams } from 'react-router-dom'
 import BannerRestaurante from '../../components/BannerRestaurante'
-import { useEffect, useState } from 'react'
 import Header from '../../components/Header'
 import ProductsList from '../../components/ProductList'
-import { Restaurant } from '../Home'
+import { useGetMenuRestaurantQuery } from '../../services/api'
 
 const Perfil = () => {
   const { id } = useParams()
+  const { data: restaurant } = useGetMenuRestaurantQuery(id!)
+  // verificar se pode ficar esse data asssim ou dever ser outro nome diferente de restaurant
 
-  const [lista, setLista] = useState<Restaurant>()
-
-  useEffect(() => {
-    fetch(`https://api-ebac.vercel.app/api/efood/restaurantes/${id}`)
-      .then((res) => res.json())
-      .then((res) => setLista(res))
-  }, [id])
-
-  if (!lista) {
+  if (!restaurant) {
     return <h3>Carregando...</h3>
   }
 
   return (
     <>
       <Header />
-      <BannerRestaurante restaurant={lista} />
+      <BannerRestaurante restaurant={restaurant} />
       <div className="container">
-        <ProductsList restaurante={lista} />
+        <ProductsList restaurante={restaurant} />
       </div>
     </>
   )

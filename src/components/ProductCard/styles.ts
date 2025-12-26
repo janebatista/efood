@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { cores } from '../../styles'
+import { breakpoints, cores } from '../../styles'
 
 export const Card = styled.div`
   background-color: ${cores.principal};
@@ -10,6 +10,9 @@ export const Card = styled.div`
     width: 304px;
     height: 167px;
     object-fit: cover;
+
+    @media (max-width: ${breakpoints.tablet}) {
+      width: 100%;
   }
 `
 
@@ -101,7 +104,21 @@ export const Detalhes = styled.div`
     line-height: 22px;
   }
 
-  a {
+  button {
     max-width: 240px;
+  }
+
+  @media (max-width: ${breakpoints.mobile}) {
+    flex-direction: column;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    p {
+      margin-bottom: 8px;
+      margin-top: 8px;
+    }
   }
 `

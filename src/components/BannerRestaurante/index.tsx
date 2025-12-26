@@ -1,5 +1,5 @@
 import { Banner, Box, Categoria, Overlay, Titulo } from './styles'
-import { Restaurant } from '../../pages/Home'
+import { Restaurant } from '../../types'
 
 type Props = {
   restaurant: Restaurant

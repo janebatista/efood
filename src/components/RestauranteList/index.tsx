@@ -1,4 +1,4 @@
-import { Restaurant } from '../../pages/Home'
+import { Restaurant } from '../../types'
 import Restaurante from '../RestauranteCard'
 import { Container, List } from './styles'
 
