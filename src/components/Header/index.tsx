@@ -1,12 +1,11 @@
-import { Link } from 'react-router-dom'
-
-import { Iconografia } from './styles'
-import bannerImg from '../../assets/images/header.svg'
-import logo from '../../assets/images/logo.svg'
-
-import { open } from '../../store/reducers/cart'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootReducer } from '../../store'
+import { Link } from 'react-router-dom'
+
+import { open } from '../../store/reducers/cart'
+import { Banner } from './styles'
+import bannerImg from '../../assets/images/header.svg'
+import logo from '../../assets/images/logo.svg'
 
 const Header = () => {
   const dispatch = useDispatch()
@@ -17,15 +16,17 @@ const Header = () => {
   }
 
   return (
-    <Iconografia style={{ backgroundImage: `url(${bannerImg})` }}>
+    <Banner style={{ backgroundImage: `url(${bannerImg})` }}>
       <div className="container">
-        <h3>Restaurantes</h3>
-        <Link to="/">
+        <h3>Restaurante</h3>
+        <Link title="Clique aqui para ir para a Home" to="/">
           <img src={logo} alt="efood" />
         </Link>
-        <a onClick={openCart}>{items.length} produto(s) no carrinho</a>
+        <a title="Clique aqui para ir para o carrinho" onClick={openCart}>
+          {items.length} produto(s) no carrinho
+        </a>
       </div>
-    </Iconografia>
+    </Banner>
   )
 }
 

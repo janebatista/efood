@@ -1,10 +1,11 @@
 import styled from 'styled-components'
-import { breakpoints, cores } from '../../styles'
+import { breakpoints, colors } from '../../styles'
 
 export const Card = styled.div`
-  background-color: ${cores.principal};
+  background-color: ${colors.primary};
   padding: 8px;
   position: relative;
+  weight: 100%;
 
   img {
     width: 304px;
@@ -16,21 +17,21 @@ export const Card = styled.div`
   }
 `
 
-export const Titulo = styled.h3`
+export const Title = styled.h3`
   font-weight: bold;
   font-size: 16px;
   display: block;
   margin-top: 8px;
-  color: ${cores.secundaria};
+  color: ${colors.secondary};
 `
 
-export const Descricao = styled.p`
+export const Description = styled.p`
   font-size: 14px;
   line-height: 22px;
   display: block;
   margin-top: 8px;
   margin-bottom: 8px;
-  color: ${cores.secundaria};
+  color: ${colors.secondary};
 `
 
 export const Modal = styled.div`
@@ -62,8 +63,8 @@ export const ModalContent = styled.div`
   max-width: 1024px;
   position: relative;
   z-index: 2;
-  background-color: ${cores.principal};
-  color: ${cores.branco};
+  background-color: ${colors.primary};
+  color: ${colors.white};
   padding: 32px;
 
   header {
@@ -79,7 +80,7 @@ export const ModalContent = styled.div`
   }
 `
 
-export const Detalhes = styled.div`
+export const Details = styled.div`
   display: flex;
   gap: 24px;
 

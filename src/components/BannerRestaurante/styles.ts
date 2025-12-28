@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { cores } from '../../styles'
+import { colors } from '../../styles'
 
 export const Banner = styled.div`
   width: 100%;
@@ -27,15 +27,15 @@ export const Box = styled.div`
   z-index: 2;
 `
 
-export const Categoria = styled.span`
+export const Category = styled.span`
   font-size: 32px;
-  color: ${cores.branco};
+  color: ${colors.white};
   font-weight: 100;
   z-index: 2;
 `
 
-export const Titulo = styled.h2`
+export const Title = styled.h2`
   font-size: 36px;
-  color: ${cores.branco};
+  color: ${colors.white};
   z-index: 2;
 `

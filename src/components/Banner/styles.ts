@@ -1,7 +1,7 @@
 import styled from 'styled-components'
 import { breakpoints } from '../../styles'
 
-export const Iconografia = styled.div`
+export const Iconography = styled.div`
   width: 100%;
   height: 352px;
   display: block;
@@ -17,7 +17,7 @@ export const Iconografia = styled.div`
   }
 `
 
-export const Titulo = styled.h1`
+export const Title = styled.h2`
   font-size: 36px;
   width: 540px;
   margin-top: 120px;

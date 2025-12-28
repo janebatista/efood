@@ -1,12 +1,13 @@
-import { Restaurant } from '../../types'
+import Loader from '../Loader'
 import Restaurante from '../RestauranteCard'
 import { Container, List } from './styles'
 
 export type Props = {
   restaurants: Restaurant[]
+  isLoading?: boolean
 }
 
-const RestauranteList = ({ restaurants }: Props) => {
+const RestauranteList = ({ restaurants, isLoading }: Props) => {
   const getRestaurantTags = (restaurant: Restaurant) => {
     const tags = []
 
@@ -18,6 +19,10 @@ const RestauranteList = ({ restaurants }: Props) => {
       tags.push(restaurant.tipo)
     }
     return tags
+  }
+
+  if (isLoading) {
+    return <Loader />
   }
 
   return (

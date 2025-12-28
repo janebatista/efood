@@ -1,6 +1,6 @@
-import { Container, List } from './styles'
 import Product from '../ProductCard'
-import { Restaurant, MenuItem } from '../../types'
+
+import { Container, List } from './styles'
 
 type Props = {
   restaurante: Restaurant

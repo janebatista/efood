@@ -1,10 +1,11 @@
 import { createGlobalStyle } from 'styled-components'
 
-export const cores = {
-  principal: '#E66767',
-  secundaria: '#FFEBD9',
-  branco: '#FFFFFF',
-  fundo: '#FFF8F2'
+export const colors = {
+  primary: '#E66767',
+  secondary: '#FFEBD9',
+  white: '#FFFFFF',
+  back: '#FFF8F2',
+  gray: '#4B4B4B'
 }
 
 export const breakpoints = {
@@ -24,8 +25,8 @@ export const GlobalCss = createGlobalStyle`
   }
 
   body {
-    background-color: ${cores.fundo};
-    color: ${cores.principal};
+    background-color: ${colors.back};
+    color: ${colors.primary};
   }
 
   .container {

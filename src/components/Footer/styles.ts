@@ -1,8 +1,8 @@
 import styled from 'styled-components'
-import { breakpoints, cores } from '../../styles'
+import { breakpoints, colors } from '../../styles'
 
 export const Container = styled.footer`
-  background-color: ${cores.secundaria};
+  background-color: ${colors.secondary};
   margin-top: 120px;
 
   div {
@@ -16,7 +16,7 @@ export const Container = styled.footer`
   }
 `
 
-export const Texto = styled.p`
+export const Text = styled.p`
   font-size: 10px;
   width: 480px;
   margin-top: 80px;
@@ -32,7 +32,7 @@ export const Links = styled.ul`
   display: flex;
   margin-top: 32px;
 `
-export const Rede = styled.li`
+export const SocialNetwork = styled.li`
   margin: 0 8px;
   cursor: pointer;
 `

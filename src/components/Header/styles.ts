@@ -1,7 +1,7 @@
 import styled from 'styled-components'
-import { breakpoints, cores } from '../../styles'
+import { breakpoints, colors } from '../../styles'
 
-export const Iconografia = styled.div`
+export const Banner = styled.div`
   width: 100%;
   height: 184px;
   display: flex;
@@ -19,7 +19,8 @@ export const Iconografia = styled.div`
   }
 
   a {
-    color: ${cores.principal};
+    color: ${colors.primary};
     font-weight: bold;
+    cursor: pointer;
   }
 `

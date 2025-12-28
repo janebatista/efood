@@ -1,32 +1,27 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 
 import Button from '../Button'
-import close from '../../assets/images/close.png'
 
-import * as S from './styles'
-import { MenuItem } from '../../types'
-import { useDispatch } from 'react-redux'
 import { add, open } from '../../store/reducers/cart'
+import { parseToBrl } from '../../utils'
+import close from '../../assets/images/close.png'
+import * as S from './styles'
+import Loader from '../Loader'
 
 type Props = {
   item: MenuItem
+  isLoading?: boolean
 }
 
-export const formataPreco = (preco: number) => {
-  return new Intl.NumberFormat('pt-BR', {
-    style: 'currency',
-    currency: 'BRL'
-  }).format(preco)
-}
-
-const Product = ({ item }: Props) => {
+const Product = ({ item, isLoading }: Props) => {
   const [modalAberto, setModalAberto] = useState(false)
 
-  const getDescricao = (descricao: string) => {
-    if (descricao.length > 156) {
-      return descricao.slice(0, 153) + '...'
+  const getDescription = (text: string) => {
+    if (text.length > 156) {
+      return text.slice(0, 153) + '...'
     }
-    return descricao
+    return text
   }
 
   const dispatch = useDispatch()
@@ -36,12 +31,16 @@ const Product = ({ item }: Props) => {
     dispatch(open())
   }
 
+  if (isLoading) {
+    return <Loader />
+  }
+
   return (
     <>
       <S.Card>
         <img src={item.foto} alt={item.nome} />
-        <S.Titulo>{item.nome}</S.Titulo>
-        <S.Descricao>{getDescricao(item.descricao)}</S.Descricao>
+        <S.Title>{item.nome}</S.Title>
+        <S.Description>{getDescription(item.descricao)}</S.Description>
         <Button
           type="button"
           title="Mais detalhes"
@@ -55,7 +54,7 @@ const Product = ({ item }: Props) => {
           <header>
             <img src={close} onClick={() => setModalAberto(false)} />
           </header>
-          <S.Detalhes>
+          <S.Details>
             <img src={item.foto} alt={item.nome} />
             <div>
               <h4>{item.nome}</h4>
@@ -66,10 +65,10 @@ const Product = ({ item }: Props) => {
                 title="Adicionar ao carrinho"
                 onClick={addToCart}
               >
-                {`Adicionar ao carrinho - ${formataPreco(item.preco)}`}
+                {`Adicionar ao carrinho - ${parseToBrl(item.preco)}`}
               </Button>
             </div>
-          </S.Detalhes>
+          </S.Details>
         </S.ModalContent>
         <S.Overlay onClick={() => setModalAberto(false)} />
       </S.Modal>

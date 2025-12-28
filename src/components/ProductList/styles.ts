@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 
-import { breakpoints, cores } from '../../styles'
+import { breakpoints, colors } from '../../styles'
 
 export const Container = styled.section`
   padding: 0;
@@ -26,5 +26,5 @@ export const List = styled.ul`
 export const Title = styled.h2`
   font-size: 18px;
   font-weight: bold;
-  color: ${cores.branco};
+  color: ${colors.white};
 `

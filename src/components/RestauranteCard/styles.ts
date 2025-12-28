@@ -1,9 +1,9 @@
 import styled from 'styled-components'
-import { cores } from '../../styles'
+import { colors } from '../../styles'
 import { TagContainer } from '../Tag/styles'
 
 export const Card = styled.div`
-  background-color: ${cores.branco};
+  background-color: ${colors.white};
   position: relative;
   max-width: 472px;
   overflow: hidden;
@@ -20,7 +20,7 @@ export const Card = styled.div`
   }
 `
 
-export const Destaque = styled.div`
+export const Highlight = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -31,20 +31,20 @@ export const Destaque = styled.div`
   }
 `
 
-export const Titulo = styled.h3`
+export const Title = styled.h3`
   font-weight: bold;
   font-size: 18px;
   align-items: ;
 `
 
-export const Nota = styled.span`
+export const Score = styled.span`
   font-weight: bold;
   font-size: 18px;
   margin-right: 8px;
   align-items: center;
 `
 
-export const Descricao = styled.p`
+export const Description = styled.p`
   font-size: 14px;
   line-height: 22px;
   display: block;
@@ -58,20 +58,21 @@ export const Infos = styled.div`
   right: 16px;
 `
 
-export const Conteudo = styled.div`
+export const Content = styled.div`
   padding: 8px;
-  border: 1px solid ${cores.principal};
+  border: 1px solid ${colors.primary};
   border-top: none;
+  height: auto;
 `
 
-export const Rota = styled.div`
-  background-color: ${cores.principal};
+export const More = styled.div`
+  background-color: ${colors.primary};
   font-size: 14px;
   font-weight: bold;
   padding: 6px;
   display: inline-block;
 
   a {
-    color: ${cores.secundaria};
+    color: ${colors.secondary};
   }
 `

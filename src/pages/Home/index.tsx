@@ -1,13 +1,14 @@
 import Banner from '../../components/Banner'
+import Loader from '../../components/Loader'
 import RestauranteList from '../../components/RestauranteList'
 
 import { useGetListRestaurantQuery } from '../../services/api'
 
 const Home = () => {
-  const { data: listRestaurant, isLoading } = useGetListRestaurantQuery()
+  const { data: listRestaurant = [], isLoading } = useGetListRestaurantQuery()
 
-  if (!listRestaurant) {
-    return <h3>Carregando...</h3>
+  if (isLoading) {
+    return <Loader />
   }
 
   return (

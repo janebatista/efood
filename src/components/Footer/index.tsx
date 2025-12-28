@@ -3,32 +3,36 @@ import logo from '../../assets/images/logo.svg'
 import instagram from '../../assets/images/instagram.png'
 import facebook from '../../assets/images/facebook.png'
 import twitter from '../../assets/images/twitter.png'
-import { Container, Rede, Texto, Links } from './styles'
+import * as S from './styles'
 
 const Footer = () => (
-  <Container>
+  <S.Container>
     <div className="container">
-      <Link to="/" onClick={() => window.scrollTo(0, 0)}>
+      <Link
+        title="Clique aqui para ir para a Home"
+        to="/"
+        onClick={() => window.scrollTo(0, 0)}
+      >
         <img src={logo} alt="efood" />
       </Link>
-      <Links>
-        <Rede>
+      <S.Links>
+        <S.SocialNetwork>
           <img src={instagram} alt="instagram" />
-        </Rede>
-        <Rede>
+        </S.SocialNetwork>
+        <S.SocialNetwork>
           <img src={facebook} alt="facebook" />
-        </Rede>
-        <Rede>
+        </S.SocialNetwork>
+        <S.SocialNetwork>
           <img src={twitter} alt="twitter" />
-        </Rede>
-      </Links>
-      <Texto>
+        </S.SocialNetwork>
+      </S.Links>
+      <S.Text>
         A efood é uma plataforma para divulgação de estabelecimentos, a
         responsabilidade pela entrega, qualidade dos produtos é toda do
         estabelecimento contratado.
-      </Texto>
+      </S.Text>
     </div>
-  </Container>
+  </S.Container>
 )
 
 export default Footer

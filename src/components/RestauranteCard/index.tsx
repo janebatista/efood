@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 import Tag from '../Tag'
-import estrela from '../../assets/images/estrela.png'
+import estrela from '../../assets/images/star_favorite.svg'
 
 import * as S from './styles'
 
@@ -37,19 +37,19 @@ const Restaurante = ({
           <Tag key={info}>{info}</Tag>
         ))}
       </S.Infos>
-      <S.Conteudo>
-        <S.Destaque>
-          <S.Titulo>{title}</S.Titulo>
+      <S.Content>
+        <S.Highlight>
+          <S.Title>{title}</S.Title>
           <div>
-            <S.Nota>{score}</S.Nota>
-            <img src={estrela} alt="estrela" />
+            <S.Score>{score}</S.Score>
+            <img src={estrela} alt="Pontuação" />
           </div>
-        </S.Destaque>
-        <S.Descricao>{getDescricao(description)}</S.Descricao>
-        <S.Rota>
+        </S.Highlight>
+        <S.Description>{getDescricao(description)}</S.Description>
+        <S.More>
           <Link to={`/perfil/${id}`}>Saiba mais</Link>
-        </S.Rota>
-      </S.Conteudo>
+        </S.More>
+      </S.Content>
     </S.Card>
   )
 }
